@@ -6,7 +6,7 @@ precision highp int;
 // EPI, MYO, or ENDO
 #define ENDO
 
-uniform sampler2D in_particles_1, data_texture;
+uniform sampler2D in_particles_1, in_particles_2, data_texture;
 uniform sampler2D state_textures_0, state_textures_1, state_textures_2, state_textures_3, state_textures_4;
 uniform sampler2D normalize_texture;
 
@@ -70,9 +70,9 @@ const float KmNa = 40.0;
 const float KpCa = 0.0005;
 // float GbNa = 0.00029;
 // float GbCa = 0.000592;
-const float Vmaxup = 0.006375;
+// const float Vmaxup = 0.006375;
 const float Kup = 0.00025;
-const float Vrel = 0.102;
+// const float Vrel = 0.102;
 const float k1p = 0.15;
 const float k2p = 0.045;
 const float k3 = 0.06;
@@ -125,6 +125,8 @@ void main() {
     vec4 particles_3 = texelFetch(in_particles_1, idx + ivec2(0, tex_size.y/2), 0);
     vec4 particles_4 = texelFetch(in_particles_1, idx + ivec2(tex_size.x/2, tex_size.y/2), 0);
 
+    vec4 particles_5 = texelFetch(in_particles_2, idx, 0);
+
     float GNa = particles_1[0];
     float GK1 = particles_1[1];
     float Gto = particles_1[2];
@@ -140,10 +142,13 @@ void main() {
     float PNaK = particles_3[2];
     float kNaCa = particles_3[3];
 
-    float scaleCa = particles_4[0];
-    float shiftCa = particles_4[1];
-    float scaleV = particles_4[2];
-    float shiftV = particles_4[3];
+    float Vmaxup = particles_4[0];
+    float Vrel = particles_4[1];
+    float scaleCa = particles_4[2];
+    float shiftCa = particles_4[3];
+
+    float scaleV = particles_5[0];
+    float shiftV = particles_5[1];
 
     float scale = data_type == 2 ? scaleCa : scaleV;
     float shift = data_type == 2 ? shiftCa : shiftV;

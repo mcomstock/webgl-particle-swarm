@@ -266,11 +266,13 @@ void main() {
 
     float GKbbar = particles_5[0];
     float GpCabar = particles_5[1];
-    float scaleCa = particles_5[2];
-    float shiftCa = particles_5[3];
+    float Jrelscale = particles_5[2];
+    float Jupscale = particles_5[3];
 
-    float scaleV = particles_6[0];
-    float shiftV = particles_6[1];
+    float scaleCa = particles_6[0];
+    float shiftCa = particles_6[1];
+    float scaleV = particles_6[2];
+    float shiftV = particles_6[3];
 
     float scale = data_type == 2 ? scaleCa : scaleV;
     float shift = data_type == 2 ? shiftCa : shiftV;
@@ -964,14 +966,14 @@ void main() {
 
         OrelCaMK = OINaCaMK;
 
-        Jrel = (1.0 - OrelCaMK) * JrelNP + OrelCaMK * JrelCaMK;
+        Jrel = Jrelscale * ((1.0 - OrelCaMK) * JrelNP + OrelCaMK * JrelCaMK);
 
         //
         // Calcium uptake via SERCA pump (Jup)
         //
 
-        JupNP = (0.004375 * Ca_i) / (0.00092 + Ca_i);
-        JupCaMK = (1.0 + DeltaJupCaMKbar) * ((0.004375 * Ca_i) / (0.00092 - DeltaKmPLBbar + Ca_i));
+        JupNP = (Jupscale * Ca_i) / (0.00092 + Ca_i);
+        JupCaMK = (1.0 + DeltaJupCaMKbar) * ((Jupscale * Ca_i) / (0.00092 - DeltaKmPLBbar + Ca_i));
 
         OupCaMK = OINaCaMK;
 
